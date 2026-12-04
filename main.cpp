@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 
+constexpr int ROOM_SIZE = 5;
+
 enum class DoorState{
     OPEN,
     CLOSED,
@@ -10,24 +12,25 @@ enum class KeyState{
     Found,
     Collected,
 };
-
-enum class Rooms{
+enum class RoomID{
     STORAGE,
     LABORATORY,
 };
-
 struct Position{
     int x;
     int y;
 };
-
 struct Player{
-
     std::string name;
-    Rooms currentRoom;
+    RoomID currentRoom;
     Position currentPosition;
     KeyState key_state;
     bool exit_found; //review :not sure about the data type 
+};
+struct Room{
+    RoomID name;
+    char grid[ROOM_SIZE][ROOM_SIZE];
+    Position door_position;
 };
 
 void display_player(const Player& test_player){
@@ -35,10 +38,10 @@ void display_player(const Player& test_player){
     std::cout <<"Name: "<< test_player.name <<std::endl;
 
     switch(test_player.currentRoom){
-        case Rooms::STORAGE:
+        case RoomID::STORAGE:
             std::cout <<"Room: Storage"<<std::endl;
             break;
-        case Rooms::LABORATORY:
+        case RoomID::LABORATORY:
             std::cout <<"Room: Laboratory"<<std::endl;
             break;
         default:
@@ -66,10 +69,35 @@ void display_player(const Player& test_player){
         std::cout <<"Exit discovered: Not Found "<<std::endl;
 }
 
+void initialize_room(Room& storage_room){
+
+    for(int i = 0; i < ROOM_SIZE; i++){
+        for(int j = 0; j < ROOM_SIZE; j++){
+           storage_room.grid[i][j] = '.';
+        }
+    }
+    storage_room.grid[storage_room.door_position.y][storage_room.door_position.x] = 'D';
+}
+
 int main(){
-    Player test_player {"Ion", Rooms::STORAGE, {0, 0}, KeyState::Hidden, false };
     
+    Player test_player 
+    {
+        "Ion",
+        RoomID::STORAGE,
+        {0, 0},
+        KeyState::Hidden,
+        false
+    };
+
     display_player(test_player);
+
+    Room storage_room 
+    {
+        RoomID::STORAGE,
+        {},
+        {4,2},
+    };
     
     return 0;
 }
