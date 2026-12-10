@@ -73,10 +73,22 @@ void initialize_room(Room& storage_room){
 
     for(int i = 0; i < ROOM_SIZE; i++){
         for(int j = 0; j < ROOM_SIZE; j++){
-           storage_room.grid[i][j] = '.';
+            if( (j == 0 || j == (ROOM_SIZE - 1) ) || (i == 0 || i == (ROOM_SIZE -1)))
+                storage_room.grid[i][j] = '#'; //WALL
+            else
+                storage_room.grid[i][j] = '.';
         }
     }
     storage_room.grid[storage_room.door_position.y][storage_room.door_position.x] = 'D';
+}
+
+void display_room(Room& x_room){
+     for(int i = 0; i < ROOM_SIZE; i++){
+        for(int j = 0; j < ROOM_SIZE; j++){
+            std::cout << x_room.grid[i][j];
+        }
+        std::cout << std::endl;
+    }
 }
 
 int main(){
@@ -98,6 +110,8 @@ int main(){
         {},
         {4,2},
     };
-    
+    initialize_room(storage_room);
+    display_room(storage_room);
+
     return 0;
 }
